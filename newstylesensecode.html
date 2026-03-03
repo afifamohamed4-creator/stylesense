@@ -1,0 +1,285 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StyleSense — AI Personal Styling</title>
+  <style>
+    :root { --gap: 16px; --radius: 16px; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; line-height: 1.4; }
+    header, main, footer { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    header { display: flex; gap: var(--gap); align-items: center; justify-content: space-between; position: sticky; top: 0; background: #fff; border-bottom: 1px solid #eee; }
+    nav a { margin-right: 12px; text-decoration: none; color: #111; font-weight: 600; }
+    .btn { display: inline-block; padding: 10px 14px; border-radius: 999px; border: 1px solid #111; text-decoration: none; color: #111; font-weight: 700; }
+    .btn.primary { background: #111; color: #fff; }
+    .grid { display: grid; gap: var(--gap); }
+    .hero { grid-template-columns: 1.2fr 0.8fr; align-items: start; }
+    .card { border: 1px solid #eee; border-radius: var(--radius); padding: 16px; background: #fff; }
+    .muted { color: #555; }
+    .pill { display: inline-block; padding: 6px 10px; border: 1px solid #ddd; border-radius: 999px; margin: 4px 6px 0 0; font-size: 12px; }
+    .section-title { margin: 28px 0 12px; }
+    .two { grid-template-columns: 1fr 1fr; }
+    .three { grid-template-columns: repeat(3, 1fr); }
+    .four { grid-template-columns: repeat(4, 1fr); }
+    .placeholder { height: 120px; border: 1px dashed #bbb; border-radius: var(--radius); display: grid; place-items: center; color: #777; }
+    label { font-weight: 700; display: block; margin: 10px 0 6px; }
+    input, select, textarea { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid #ddd; }
+    .sticky-cta { position: sticky; bottom: 0; background: #fff; border-top: 1px solid #eee; padding: 12px 0; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .right { margin-left: auto; }
+    footer { border-top: 1px solid #eee; }
+    @media (max-width: 900px) {
+      .hero, .two, .three, .four { grid-template-columns: 1fr; }
+      header { position: static; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+
+<header>
+  <div><strong>StyleSense</strong> <span class="muted">AI Personal Styling</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#quiz">Style Quiz</a>
+    <a href="#feed">Outfit Feed</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#cart">Cart</a>
+  </nav>
+  <div class="row">
+    <a class="btn" href="#account">Sign In</a>
+    <a class="btn primary" href="#quiz">Start Quiz</a>
+  </div>
+</header>
+
+
+<main id="home" class="grid">
+  <section class="grid hero">
+    <div class="card">
+      <h1>Find outfits you’ll actually love — faster.</h1>
+      <p class="muted">
+        StyleSense reduces decision fatigue and improves fit confidence with AI-driven personalization and curated outfits.
+      </p>
+      <div class="row">
+        <a class="btn primary" href="#quiz">Get My Outfit Picks</a>
+        <a class="btn" href="#feed">Browse Recommendations</a>
+      </div>
+      <div style="margin-top:12px">
+        <span class="pill">Personalized fit</span>
+        <span class="pill">Budget-aware</span>
+        <span class="pill">Complete-the-look bundles</span>
+        <span class="pill">Lower returns</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Quick Value Proof (wireframe)</h3>
+      <div class="placeholder">Hero Image / Outfit Collage</div>
+      <p class="muted" style="margin-top:10px">
+        Replace with: curated outfits, “before/after” styling, or fit-assurance visual.
+      </p>
+    </div>
+  </section>
+
+
+  <section class="grid two">
+    <div class="card">
+      <h2 class="section-title">How it works</h2>
+      <ol>
+        <li>Take a 2–3 minute style & fit quiz</li>
+        <li>Get outfit recommendations tailored to your lifestyle & budget</li>
+        <li>Buy directly through trusted brand partners</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Trust & safety</h2>
+      <ul>
+        <li>Secure checkout via hosted payment provider (tokenized)</li>
+        <li>Privacy controls for profile + sizing data</li>
+        <li>Clear returns support workflow</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="quiz" class="card">
+    <h2>Style Quiz (Personalization)</h2>
+    <p class="muted">Collect only what you need: sizes, preferences, budget, occasions.</p>
+    <div class="grid two">
+      <div>
+        <label>Top Size</label>
+        <select><option>S</option><option>M</option><option>L</option></select>
+      </div>
+      <div>
+        <label>Bottom Size</label>
+        <select><option>2</option><option>4</option><option>6</option></select>
+      </div>
+      <div>
+        <label>Shoe Size</label>
+        <input placeholder="e.g., 7.5" />
+      </div>
+      <div>
+        <label>Budget Range</label>
+        <select><option>$</option><option>$$</option><option>$$$</option></select>
+      </div>
+      <div>
+        <label>Style Vibe</label>
+        <input placeholder="e.g., modest, minimal, streetwear, classic..." />
+      </div>
+      <div>
+        <label>Occasion</label>
+        <select><option>Everyday</option><option>Work</option><option>Event</option></select>
+      </div>
+    </div>
+    <div class="sticky-cta">
+      <div class="row">
+        <span class="muted">Next: generate your outfit feed</span>
+        <a class="btn primary right" href="#feed">Generate Recommendations</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="feed" class="card">
+    <h2>Outfit Feed (Recommendations)</h2>
+    <div class="grid three">
+      <div class="card">
+        <div class="placeholder">Outfit Card</div>
+        <p><strong>Outfit Name</strong><br><span class="muted">Budget: $$ • Occasion: Work</span></p>
+        <div class="row">
+          <a class="btn primary" href="#pdp">View Items</a>
+          <a class="btn" href="#feedback">Helpful?</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="placeholder">Outfit Card</div>
+        <p><strong>Outfit Name</strong><br><span class="muted">Budget: $ • Occasion: Everyday</span></p>
+        <div class="row">
+          <a class="btn primary" href="#pdp">View Items</a>
+          <a class="btn" href="#feedback">Helpful?</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="placeholder">Outfit Card</div>
+        <p><strong>Outfit Name</strong><br><span class="muted">Budget: $$$ • Occasion: Event</span></p>
+        <div class="row">
+          <a class="btn primary" href="#pdp">View Items</a>
+          <a class="btn" href="#feedback">Helpful?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="pdp" class="card">
+    <h2>Product Detail Page (PDP)</h2>
+    <div class="grid two">
+      <div class="placeholder">Product Image</div>
+      <div>
+        <h3>Product Name</h3>
+        <p class="muted">Brand Partner • Price • Fit guidance • Fabric notes</p>
+        <div class="grid two">
+          <div>
+            <label>Size</label>
+            <select><option>S</option><option>M</option><option>L</option></select>
+          </div>
+          <div>
+            <label>Color</label>
+            <select><option>Black</option><option>Cream</option></select>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <a class="btn primary" href="#cart">Add to Cart</a>
+          <a class="btn" href="#feed">Back to Feed</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="cart" class="card">
+    <h2>Cart + Checkout (wireframe)</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Cart Items</h3>
+        <p class="muted">Item • Size • Qty • Price</p>
+        <div class="placeholder">Cart Line Items List</div>
+      </div>
+      <div class="card">
+        <h3>Checkout Summary</h3>
+        <p class="muted">Subtotal • Tax • Shipping • Total</p>
+        <div class="placeholder">Hosted Payment Checkout Embed</div>
+        <p class="muted" style="margin-top:10px">Use hosted/tokenized payments to reduce PCI scope.</p>
+        <a class="btn primary" href="#confirmation">Place Order</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="schedule" class="card">
+    <h2>Scheduling (optional premium feature)</h2>
+    <p class="muted">Book a 15-minute session with a stylist to refine your picks.</p>
+    <div class="grid two">
+      <div>
+        <label>Date</label>
+        <input type="date" />
+      </div>
+      <div>
+        <label>Time</label>
+        <input type="time" />
+      </div>
+    </div>
+    <label>Notes for stylist</label>
+    <textarea rows="3" placeholder="What do you need help with?"></textarea>
+    <div class="row" style="margin-top:10px">
+      <a class="btn primary" href="#confirmation">Confirm Appointment</a>
+    </div>
+  </section>
+
+
+  <section id="feedback" class="card">
+    <h2>Feedback Widget</h2>
+    <p class="muted">Measure whether StyleSense meets expectations (helpfulness + NPS + fit outcomes).</p>
+    <div class="grid two">
+      <div class="card">
+        <label>Was this recommendation helpful?</label>
+        <div class="row">
+          <a class="btn" href="#">Yes</a>
+          <a class="btn" href="#">No</a>
+        </div>
+      </div>
+      <div class="card">
+        <label>NPS (0–10): How likely are you to recommend StyleSense?</label>
+        <input placeholder="0 to 10" />
+      </div>
+    </div>
+  </section>
+
+
+  <section id="account" class="card">
+    <h2>Account / Profile</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Saved Profile</h3>
+        <div class="placeholder">Profile Summary (sizes, budget, style tags)</div>
+      </div>
+      <div class="card">
+        <h3>Wishlists / Saved Outfits</h3>
+        <div class="placeholder">Saved Items Grid</div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="confirmation" class="card">
+    <h2>Confirmation</h2>
+    <p>✅ Order/appointment confirmed (wireframe). Add email/SMS confirmation and tracking.</p>
+  </section>
+</main>
+
+
+<footer>
+  <p class="muted">StyleSense wireframe • Phase II submission</p>
+</footer>
+</body>
+</html>
